@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12211e" />
+  <title>Tripura Roads — Milestone 1</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <main id="game" aria-label="Tripura Roads driving game">
+    <div id="scene-container"></div>
+    <div id="hud">
+      <div class="brand panel">TRIPURA <span>ROADS</span><small>BELONIA • SOUTH TRIPURA</small></div>
+      <div class="speed-panel panel"><strong id="speed">0</strong><small>KM/H</small><div id="gear">N • STOPPED</div></div>
+      <div class="location panel" id="location">Belonia Road Test Area</div>
+      <div class="trip panel" id="trip"></div>
+      <div class="bottom-note panel">FICTIONALISED TEST SLICE • NOT A GEOGRAPHICALLY EXACT MAP</div>
+      <div class="desktop-hint panel">WASD / Arrows · Space handbrake · C camera · M sound · L lights · T Matabari · N Neermahal · U Ujjayanta · Esc pause · R reset</div>
+    </div>
+
+    <div id="touch-controls" aria-label="Touch driving controls">
+      <div class="steering pad">
+        <button class="control" data-action="left" aria-label="Steer left">◀</button>
+        <button class="control" data-action="right" aria-label="Steer right">▶</button>
+      </div>
+      <div class="pedals pad">
+        <button class="control accel" data-action="throttle">ACCELERATE</button>
+        <button class="control brake" data-action="brake">BRAKE / REV</button>
+        <button class="control handbrake" data-action="handbrake">HANDBRAKE</button>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="camera-button" class="small-button panel" type="button">CAMERA · C</button>
+      <button id="pause-button" class="small-button panel" type="button">PAUSE · ESC</button>
+    </div>
+
+    <section id="start-screen" class="overlay">
+      <div class="menu-card">
+        <div class="eyebrow">A TRIPURA-INSPIRED DRIVING PROTOTYPE</div>
+        <h1>TRIPURA <span>ROADS</span></h1>
+        <p>Test the improved vehicle controller on a small Belonia-inspired town road, with village lanes, bamboo, ponds and green Tripura hills.</p>
+        <div class="tags"><span>RAPIER PHYSICS</span><span>COLLISIONS</span><span>KEYBOARD • TOUCH • GAMEPAD</span></div>
+        <button id="start-button" class="primary-button">START DRIVING</button>
+        <div class="fineprint">Desktop and mobile browsers • Landscape recommended • Internet required for engine libraries</div>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="overlay hidden">
+      <div class="menu-card compact">
+        <div class="eyebrow">TRIPURA ROADS</div>
+        <h2>PAUSED</h2>
+        <p>Take a break. Your vehicle and position are preserved while paused.</p>
+        <button id="resume-button" class="primary-button">RESUME DRIVING</button>
+      </div>
+    </section>
+
+    <div id="fatal-error" class="error hidden" role="alert"></div>
+  </main>
+
+  <script>
+    window.addEventListener("error", (event) => {
+      const box = document.getElementById("fatal-error");
+      if (box && !box.classList.contains("hidden")) return;
+      if (box) {
+        box.textContent = `Game startup error: ${event.message || "A module or graphics library failed to load."}`;
+        box.classList.remove("hidden");
+      }
+    });
+    window.addEventListener("unhandledrejection", (event) => {
+      const box = document.getElementById("fatal-error");
+      if (box) {
+        box.textContent = `Game startup error: ${event.reason?.message || event.reason || "A required module failed to initialize."}`;
+        box.classList.remove("hidden");
+      }
+    });
+  </script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}</script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
